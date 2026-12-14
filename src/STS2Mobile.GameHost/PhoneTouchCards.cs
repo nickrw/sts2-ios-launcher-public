@@ -155,7 +155,7 @@ internal sealed class PhoneTouchCards
         if (_failed || _r == null || input.Device != InputEvent.DeviceIdEmulation) return false;
         if (input is InputEventMouseButton { ButtonIndex: MouseButton.Left } mouse)
         {
-            if (!mouse.Pressed && SafeAreaCanvas.IsPortrait)
+            if (!mouse.Pressed)
             {
                 for (Control? c = viewport.GuiGetHoveredControl(); c != null; c = c.GetParentControl())
                 {
@@ -240,9 +240,7 @@ internal sealed class PhoneTouchCards
     public void OnProcessFrame(SceneTree tree)
     {
         if (_failed || _r == null || !GodotObject.IsInstanceValid(tree.Root)) return;
-        if (!SafeAreaCanvas.IsPortrait)
-            RestoreTouchPointer();
-        else if (_releasedEndTurn is { } button)
+        if (_releasedEndTurn is { } button)
         {
             _releasedEndTurn = null;
             // The emulated mouse stays over End Turn after a tap, including when the next turn enables it.

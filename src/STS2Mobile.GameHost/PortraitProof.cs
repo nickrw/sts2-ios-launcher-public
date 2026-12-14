@@ -143,6 +143,10 @@ internal static partial class PortraitProof
                 case "read-card-landscape":
                     await RunReadCardAsync(tree, game);
                     break;
+                case "end-turn-tip":
+                case "end-turn-tip-portrait":
+                    await RunEndTurnTipAsync(tree, game, mode == "end-turn-tip-portrait");
+                    break;
                 case "landscape-end-turn":
                     await RunLandscapeEndTurnAsync(tree, game);
                     break;
